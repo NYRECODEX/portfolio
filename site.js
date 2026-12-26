@@ -30,6 +30,37 @@
   if (document.fonts) document.fonts.ready.then(fit);
   window.addEventListener("resize", fit);
 
+  /* Bravus: each tap plays one punch, frame by frame */
+  var punch = $("#punch");
+  if (punch) (function () {
+    var img = punch.querySelector("img"), hits = 0, busy = false, turn = 0;
+    var moves = [["0160", "0184", "0200", "0216", "0232!", "0240", "0256", "0160", "0128"], ["0976", "0992", "1000!", "1008", "1024", "0160", "0128"]];
+    var cache = {};
+    function load() {
+      moves.join().replace(/!/g, "").split(",").forEach(function (f) {
+        if (!cache[f]) { cache[f] = new Image(); cache[f].src = "img/bravus/g" + f + ".webp"; }
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: "600px" });
+      io.observe(punch);
+    } else load();
+    punch.addEventListener("click", function () {
+      if (busy) return;
+      load(); busy = true; hits++;
+      var seq = moves[turn++ % 2], i = 0;
+      (function step() {
+        var f = seq[i], boom = f.slice(-1) === "!";
+        img.src = "img/bravus/g" + f.replace("!", "") + ".webp";
+        if (boom) {
+          punch.classList.remove("boom"); void punch.offsetWidth; punch.classList.add("boom");
+          hint("bravus", hits === 1 ? "Good one. Again!" : hits + " punches.", hits === 1 ? "Boa! De novo!" : hits + " golpes.");
+        }
+        if (++i < seq.length) setTimeout(step, boom ? 130 : 60); else busy = false;
+      })();
+    });
+  })();
+
   /* Vokta: the sign lights up during opening hours */
   var hour = $("#hour");
   function sign() {
