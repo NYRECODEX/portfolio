@@ -24,6 +24,43 @@
   })();
   if (C.instagram) add("Instagram", "https://www.instagram.com/" + C.instagram + "/");
   if (C.email) add(C.email, "mailto:" + C.email);
+  if (C.photo) {
+    var me = new Image();
+    me.onload = function () { $("#face").replaceChildren(me); };
+    me.alt = "Nycolas"; me.src = C.photo;
+  }
+
+  /* Form: goes to Formspree if set, otherwise opens an email, otherwise WhatsApp */
+  (function () {
+    var form = $("#form"), note = $("#form-note"), msg = null;
+    var way = C.formspree ? "post" : C.email ? "mail" : "zap";
+    var hints = {
+      post: ["", ""],
+      mail: ["This opens your email app with the message ready to send.", "Abre o seu e-mail com a mensagem pronta para enviar."],
+      zap: ["This opens WhatsApp with the message ready to send.", "Abre o WhatsApp com a mensagem pronta para enviar."]
+    };
+    function tell(m) { msg = m; note.textContent = t(m[0], m[1]); }
+    sayers.push(function () { tell(msg || hints[way]); });
+    if (way === "post") { $("#reply").hidden = false; form.elements.reply.required = true; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements, v = function (n) { return f[n].value.trim(); };
+      var subject = t("Free demo: ", "Demo grátis: ") + v("business");
+      var text = t("Hi! I'd like a free demo for my business.", "Oi! Quero uma demo grátis para o meu negócio.") + "\n\n" +
+        t("Name: ", "Nome: ") + v("name") + "\n" + t("Business: ", "Negócio: ") + v("business") + "\n" + t("City: ", "Cidade: ") + v("city") + "\n\n" + v("message");
+      if (way === "mail") location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      else if (way === "zap") window.open("https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      else {
+        var b = form.querySelector("button"), data = new FormData(form);
+        data.append("_subject", subject);
+        b.disabled = true; tell(["Sending…", "Enviando…"]);
+        fetch("https://formspree.io/f/" + C.formspree, { method: "POST", body: data, headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw 0; form.reset(); tell(["Got it. I’ll write back soon.", "Recebi. Respondo em breve."]); })
+          .catch(function () { tell(["That didn’t go through. Try again, or use the WhatsApp button.", "Não foi enviado. Tente de novo ou use o botão do WhatsApp."]); })
+          .then(function () { b.disabled = false; });
+      }
+    });
+  })();
 
   /* Project names fill the width, like a shop sign */
   function fit() {
@@ -117,15 +154,19 @@
     });
   })();
 
-  /* Language: ?lang=pt or ?lang=en in the link wins, then the browser */
+  /* Language: English unless the link says ?lang=pt. The address follows the switch, so a shared link opens in the same language */
   function setLang(l) {
     root.lang = l;
-    document.title = t("NYRECODEX: websites for local businesses", "NYRECODEX: sites para negócios locais");
+    document.title = t("NYRE CODEX: websites for local businesses", "NYRE CODEX: sites para negócios locais");
     all("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
     Object.keys(say).forEach(function (k) { hint(k, say[k][0], say[k][1]); });
     sayers.forEach(function (f) { f(); });
+    $('meta[name="description"]').content = t("Custom websites for local businesses. See a free demo of yours before you pay.", "Sites personalizados para negócios locais. Veja uma demo grátis do seu antes de pagar.");
+    var u = new URL(location.href);
+    u.searchParams.set("lang", l === "en" ? "en" : "pt");
+    try { history.replaceState(null, "", u); } catch (e) {}
   }
   all("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
-  var asked = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+  var asked = new URLSearchParams(location.search).get("lang") || "en";
   setLang(asked.toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en");
 })();
