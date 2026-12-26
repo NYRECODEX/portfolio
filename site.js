@@ -14,8 +14,14 @@
     a.className = "btn"; a.textContent = label; a.href = href;
     if (href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
     $("#links").appendChild(a);
+    return a;
   }
-  if (C.whatsapp) add("WhatsApp", "https://wa.me/" + C.whatsapp);
+  if (C.whatsapp) (function () {
+    var a = add("WhatsApp", "https://wa.me/" + C.whatsapp);
+    sayers.push(function () {
+      a.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(t("Hi! I saw your portfolio and I'd like a website for my business.", "Oi! Vi seu portfólio e quero um site para o meu negócio."));
+    });
+  })();
   if (C.instagram) add("Instagram", "https://www.instagram.com/" + C.instagram + "/");
   if (C.email) add(C.email, "mailto:" + C.email);
 

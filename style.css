@@ -87,7 +87,7 @@ dd{margin:8px 0 0;max-width:32em}
 .end li{padding:6px 0 6px 6px}.end li::marker{font-weight:700}
 .ask{font-weight:700;font-size:1.3rem;margin-top:32px}
 #links{display:flex;flex-wrap:wrap;gap:12px}
-#links .btn{background:var(--ink);color:#fff}
+#links .btn{overflow-wrap:anywhere;background:var(--ink);color:#fff}
 .sign-off{margin-top:48px}
 
 @media(max-width:899px){.computer{order:3}}
