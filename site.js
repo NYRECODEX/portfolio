@@ -1,0 +1,94 @@
+(function () {
+  "use strict";
+  var root = document.documentElement, C = window.CONTACT || {};
+  var $ = function (s) { return document.querySelector(s); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var say = {}, sayers = [];
+  function t(en, pt) { return root.lang === "en" ? en : pt; }
+  function hint(k, en, pt) { say[k] = [en, pt]; $('[data-hint="' + k + '"]').textContent = t(en, pt); }
+
+  /* Contacts: only the ones filled in config.js */
+  function add(label, href) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.textContent = label; a.href = href;
+    if (href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+    $("#links").appendChild(a);
+  }
+  if (C.whatsapp) add("WhatsApp", "https://wa.me/" + C.whatsapp);
+  if (C.instagram) add("Instagram", "https://www.instagram.com/" + C.instagram + "/");
+  if (C.email) add(C.email, "mailto:" + C.email);
+
+  /* Project names fill the width, like a shop sign */
+  function fit() {
+    all(".fit").forEach(function (h) {
+      h.style.fontSize = "100px";
+      h.style.fontSize = Math.min(100 * h.clientWidth / h.firstElementChild.offsetWidth, 430) + "px";
+    });
+  }
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+
+  /* Vokta: the sign lights up during opening hours */
+  var hour = $("#hour");
+  function sign() {
+    var v = +hour.value, h = Math.floor(v / 2), m = v % 2 ? "30" : "00", open = v >= 16 && v < 42;
+    $("#shop").classList.toggle("open", open);
+    $("#sign").textContent = open ? t("Open", "Aberto") : t("Closed", "Fechado");
+    $("#clock").textContent = t((h % 12 || 12) + ":" + m + (h < 12 ? " AM" : " PM"), h + "h" + (v % 2 ? "30" : ""));
+    hour.setAttribute("aria-valuetext", $("#clock").textContent + ", " + $("#sign").textContent);
+  }
+  hour.addEventListener("input", sign);
+  sayers.push(sign);
+
+  /* One Academy: a swinging bag, and a new belt every few hits */
+  (function () {
+    var belts = [[0, "#f4f4f2", "White", "branca"], [3, "#1f5fd0", "Blue", "azul"], [6, "#6b2fa0", "Purple", "roxa"], [9, "#6f4323", "Brown", "marrom"], [12, "#141518", "Black", "preta"]];
+    var swing = $("#swing"), belt = $("#belt"), bag = $("#bag"), a = 0, v = 0, on = false, hits = 0;
+    function tick() {
+      v += -a * 0.018; v *= 0.975; a += v;
+      swing.style.transform = "rotate(" + a.toFixed(2) + "deg)";
+      if (Math.abs(a) + Math.abs(v) > 0.02) requestAnimationFrame(tick); else on = false;
+    }
+    bag.addEventListener("click", function (e) {
+      var r = bag.getBoundingClientRect();
+      v += e.detail && e.clientX > r.left + r.width / 2 ? -1.1 : 1.1;
+      v = Math.max(-1.6, Math.min(1.6, v));
+      if (!on && !calm.matches) { on = true; tick(); }
+      hits++;
+      var i = belts.length - 1;
+      while (hits < belts[i][0]) i--;
+      var b = belts[i], n = belts[i + 1], left = n ? n[0] - hits : 0;
+      belt.style.setProperty("--belt", b[1]);
+      belt.classList.toggle("black", !n);
+      if (!n) hint("one", "Black belt! In real life it takes years.", "Faixa preta! Na vida real leva anos.");
+      else hint("one", b[2] + " belt. " + left + (left === 1 ? " hit" : " hits") + " to " + n[2].toLowerCase() + ".", "Faixa " + b[3] + ". " + (left === 1 ? "Falta 1 golpe" : "Faltam " + left + " golpes") + " para a " + n[3] + ".");
+    });
+  })();
+
+  /* Young Guardians: six numbered punches, one side of the shield each */
+  (function () {
+    var names = [["Jab", "Jab"], ["Cross", "Direto"], ["Lead hook", "Cruzado da frente"], ["Rear hook", "Cruzado de trás"], ["Lead uppercut", "Uppercut da frente"], ["Rear uppercut", "Uppercut de trás"]];
+    var sides = all("#sides path"), count = $("#count"), n = 0;
+    $("#mitt").addEventListener("click", function () {
+      if (n === 6) { n = 0; sides.forEach(function (s) { s.classList.remove("on"); }); }
+      sides[n].classList.add("on");
+      var p = names[n]; n++;
+      count.textContent = n; count.setAttribute("class", "num");
+      hint("yg", n + ". " + p[0] + (n === 6 ? ". That’s all six!" : ""), n + ". " + p[1] + (n === 6 ? ". São os seis!" : ""));
+    });
+  })();
+
+  /* Language: ?lang=pt or ?lang=en in the link wins, then the browser */
+  function setLang(l) {
+    root.lang = l;
+    document.title = t("NYRECODEX: websites for local businesses", "NYRECODEX: sites para negócios locais");
+    all("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    Object.keys(say).forEach(function (k) { hint(k, say[k][0], say[k][1]); });
+    sayers.forEach(function (f) { f(); });
+  }
+  all("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+  var asked = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+  setLang(asked.toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en");
+})();
