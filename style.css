@@ -123,6 +123,7 @@ section h3{font-size:clamp(1.5rem,2.2vw,2rem);font-stretch:90%;line-height:1.05}
 .full{background:var(--lilac);color:var(--ink);padding:clamp(26px,4vw,52px)}
 .care{padding:clamp(26px,3vw,40px);border:3px solid var(--lilac);align-self:start}
 .amount{font:900 clamp(5.6rem,15vw,11rem)/.85 var(--show);font-stretch:75%;letter-spacing:-.02em;white-space:nowrap}
+.ask-price{font-size:clamp(2.9rem,6.4vw,5.4rem);line-height:.95;white-space:normal;text-wrap:balance}
 .care .amount{font-size:clamp(4.4rem,8vw,6.4rem)}
 .cur{font-size:.24em;font-stretch:100%;vertical-align:top;position:relative;top:.35em;margin-right:.3em;letter-spacing:0;line-height:1}
 .per{font:700 1.3rem/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:0;margin-left:.3em}
