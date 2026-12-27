@@ -8,55 +8,81 @@
   function t(en, pt) { return root.lang === "en" ? en : pt; }
   function hint(k, en, pt) { say[k] = [en, pt]; $('[data-hint="' + k + '"]').textContent = t(en, pt); }
 
-  /* Contacts: only the ones filled in config.js */
-  function add(label, href) {
-    var a = document.createElement("a");
-    a.className = "btn"; a.textContent = label; a.href = href;
-    if (href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
-    $("#links").appendChild(a);
-    return a;
+  /* Contacts: only the ones filled in config.js. One tap opens the Instagram chat, or an email with the subject written */
+  var DM = "https://ig.me/m/" + C.instagram, ASK = ["Get my free demo", "Quero minha demo grátis"];
+  function mail(subject, body) { return "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); }
+  function ask() {
+    var b = $("#biz").value.trim();
+    return mail(t("Free demo: ", "Demo grátis: ") + (b || t("my business", "meu negócio")),
+      t("Hi Nycolas! I'd like a free demo.", "Oi, Nycolas! Quero uma demo grátis.") + "\n\n" + t("Business: ", "Negócio: ") + b + "\n" + t("City: ", "Cidade: ") + "\n" + t("Instagram or website: ", "Instagram ou site: "));
   }
-  if (C.whatsapp) (function () {
-    var a = add("WhatsApp", "https://wa.me/" + C.whatsapp);
-    sayers.push(function () {
-      a.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(t("Hi! I saw your portfolio and I'd like a website for my business.", "Oi! Vi seu portfólio e quero um site para o meu negócio."));
+  function add(box, cls, href, title, small) {
+    var a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span");
+    a.className = cls; a.append(b); if (small) a.append(s);
+    $(box).append(a);
+    function paint() {
+      a.href = typeof href === "function" ? href() : href;
+      b.textContent = t(title[0], title[1]); if (small) s.textContent = t(small[0], small[1]);
+      if (a.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+    }
+    sayers.push(paint);
+    $("#biz").addEventListener("input", paint);
+  }
+  if (C.instagram) {
+    add("#links", "btn main", DM, ASK, ["Message @" + C.instagram + " on Instagram", "Direct para @" + C.instagram + " no Instagram"]);
+    add("#foot", "", "https://www.instagram.com/" + C.instagram + "/", ["@" + C.instagram, "@" + C.instagram]);
+    add("#float", "btn", DM, ASK, ["on Instagram", "pelo Instagram"]);
+  }
+  if (C.email) {
+    add("#links", "btn", ask, ["Send an email", "Mandar um e-mail"], [C.email, C.email]);
+    add("#foot", "", ask, [C.email, C.email]);
+    add("#float", "btn alt", ask, ["Email", "E-mail"]);
+  }
+  if (C.whatsapp) add("#links", "btn", function () {
+    return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(t("Hi! I saw your portfolio and I'd like a website for my business.", "Oi! Vi seu portfólio e quero um site para o meu negócio."));
+  }, ["WhatsApp", "WhatsApp"]);
+
+  /* Floating buttons: hidden while the first form or the contact section is on screen */
+  (function () {
+    var bar = $("#float"), seen = [true, false];
+    if (!bar.children.length || !("IntersectionObserver" in window)) return;
+    bar.hidden = false;
+    [$("#try"), $("#contact")].forEach(function (el, i) {
+      new IntersectionObserver(function (e) {
+        var x = e[e.length - 1];
+        seen[i] = x.isIntersecting || (i === 1 && x.boundingClientRect.top < 0);
+        bar.classList.toggle("on", !seen[0] && !seen[1]);
+      }).observe(el);
     });
   })();
-  if (C.instagram) add("Instagram", "https://www.instagram.com/" + C.instagram + "/");
-  if (C.email) add(C.email, "mailto:" + C.email);
-  if (C.photo) {
-    var me = new Image();
-    me.onload = function () { $("#face").replaceChildren(me); };
-    me.alt = "Nycolas"; me.src = C.photo;
-  }
 
-  /* Form: goes to Formspree if set, otherwise opens an email, otherwise WhatsApp */
+  /* Form: goes to Formspree if set. Otherwise it opens an email in English and WhatsApp in Portuguese */
   (function () {
     var form = $("#form"), note = $("#form-note"), msg = null;
-    var way = C.formspree ? "post" : C.email ? "mail" : "zap";
+    function way() { return C.formspree ? "post" : C.email && (root.lang === "en" || !C.whatsapp) ? "mail" : "zap"; }
     var hints = {
       post: ["", ""],
-      mail: ["This opens your email app with the message ready to send.", "Abre o seu e-mail com a mensagem pronta para enviar."],
+      mail: ["This opens your email app with the message ready to send. Nothing opened? Write to " + C.email + ".", "Abre o seu e-mail com a mensagem pronta para enviar. Não abriu? Escreva para " + C.email + "."],
       zap: ["This opens WhatsApp with the message ready to send.", "Abre o WhatsApp com a mensagem pronta para enviar."]
     };
     function tell(m) { msg = m; note.textContent = t(m[0], m[1]); }
-    sayers.push(function () { tell(msg || hints[way]); });
-    if (way === "post") { $("#reply").hidden = false; form.elements.reply.required = true; }
+    sayers.push(function () { var m = msg || hints[way()]; note.textContent = t(m[0], m[1]); });
+    if (way() === "post") { $("#reply").hidden = false; form.elements.reply.required = true; }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements, v = function (n) { return f[n].value.trim(); };
       var subject = t("Free demo: ", "Demo grátis: ") + v("business");
       var text = t("Hi! I'd like a free demo for my business.", "Oi! Quero uma demo grátis para o meu negócio.") + "\n\n" +
         t("Name: ", "Nome: ") + v("name") + "\n" + t("Business: ", "Negócio: ") + v("business") + "\n" + t("City: ", "Cidade: ") + v("city") + "\n\n" + v("message");
-      if (way === "mail") location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-      else if (way === "zap") window.open("https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      if (way() === "mail") location.href = mail(subject, text);
+      else if (way() === "zap") window.open("https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       else {
         var b = form.querySelector("button"), data = new FormData(form);
         data.append("_subject", subject);
         b.disabled = true; tell(["Sending…", "Enviando…"]);
         fetch("https://formspree.io/f/" + C.formspree, { method: "POST", body: data, headers: { Accept: "application/json" } })
           .then(function (r) { if (!r.ok) throw 0; form.reset(); tell(["Got it. I’ll write back soon.", "Recebi. Respondo em breve."]); })
-          .catch(function () { tell(["That didn’t go through. Try again, or use the WhatsApp button.", "Não foi enviado. Tente de novo ou use o botão do WhatsApp."]); })
+          .catch(function () { tell(["That didn’t go through. Try again, or message me on Instagram.", "Não foi enviado. Tente de novo ou me chame no Instagram."]); })
           .then(function () { b.disabled = false; });
       }
     });
