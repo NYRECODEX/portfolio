@@ -7,7 +7,7 @@ window.CONTACT = {
   instagram: "nyrecodex",    // sem o @. Ex.: "seuperfil"
   email: "nyrecodex@gmail.com",
 
-  /* Sua foto: não é aqui. Salve como foto.jpg na pasta portfolio/fonte e clique em PUBLICAR.bat */
+  /* Sua foto: não é aqui. Veja portfolio/fonte/COLOQUE-SUA-FOTO-AQUI.txt */
 
   /* Código do formulário no formspree.io (só o final do link). Ex.: "abcdwxyz"
      Vazio: em inglês o formulário abre o e-mail; em português, o WhatsApp. */

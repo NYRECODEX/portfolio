@@ -13,12 +13,12 @@
 <meta property="og:image" content="https://nyrecodex.github.io/portfolio/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://nyrecodex.github.io/portfolio/?lang=en">
-<link rel="alternate" hreflang="pt-BR" href="https://nyrecodex.github.io/portfolio/?lang=pt">
+<link rel="alternate" hreflang="pt-BR" href="https://nyrecodex.github.io/portfolio/pt/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Inline:opsz,wght@10..72,900&family=Big+Shoulders:opsz,wght@10..72,800&family=Hanken+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=36059ec9">
+<link rel="stylesheet" href="style.css?v=4970b4a3">
 </head>
 <body>
 <a class="skip" href="#work"><span lang="en">Skip to the work</span><span lang="pt-BR">Ir para os trabalhos</span></a>
@@ -28,65 +28,64 @@
   <div class="langs" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="pt-BR" aria-label="Português">PT</button></div>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
-  <h1><span lang="en">See your website before you pay for it</span><span lang="pt-BR">Veja o seu site antes de pagar por ele</span></h1>
-  <div class="glass" id="glass"><p id="gilt" aria-live="off"></p></div>
-  <form id="try">
-    <label for="biz"><span lang="en">Type your business name and put it on the window.</span><span lang="pt-BR">Digite o nome do seu negócio e coloque na vitrine.</span></label>
-    <div><input id="biz" name="biz" maxlength="30" autocomplete="organization" required><button class="btn" type="submit"><span lang="en">Get my free demo</span><span lang="pt-BR">Quero minha demo grátis</span></button></div>
-    <p><span lang="en">I design websites for local businesses. The demo is free, and you only pay if you want to keep it.</span><span lang="pt-BR">Eu crio sites para negócios locais. A demo é grátis, e você só paga se quiser ficar com ela.</span></p>
-  </form>
-</div></section>
-<section class="facts" aria-label="NYRE CODEX"><ul class="wrap">
-  <li><b>19</b><span><span lang="en">demos built and open to try</span><span lang="pt-BR">demos construídas e abertas para testar</span></span></li>
-  <li><b>2</b><span><span lang="en">countries: demos for businesses in the US and Brazil</span><span lang="pt-BR">países: demos para negócios nos EUA e no Brasil</span></span></li>
-  <li><b><span lang="en">US$&nbsp;0</span><span lang="pt-BR">R$&nbsp;0</span></b><span><span lang="en">to see your demo. You decide before you pay</span><span lang="pt-BR">para ver a sua demo. Você decide antes de pagar</span></span></li>
-</ul></section>
+<section class="hero">
+  <div class="wrap"><h1><span lang="en">See your website before you pay for it</span><span lang="pt-BR">Veja o seu site antes de pagar por ele</span></h1>
+  <a class="btn" id="go" href="#contact"><span lang="en">Get my free demo</span><span lang="pt-BR">Quero minha demo grátis</span></a></div>
+  <div class="stage">
+    <div class="phone side left" aria-hidden="true"><img src="img/showeather/cell.webp" width="468" height="1013" alt=""></div>
+    <div class="phone side right" aria-hidden="true"><img src="img/vitalize/cell.webp" width="468" height="1013" alt=""></div>
+    <a class="phone" id="phone" href="https://nyrecodex.github.io/naiara-andrade-demo/" target="_blank" rel="noopener"><span class="sr"><span lang="en">Open the demo I made for Dra. Naiara Andrade</span><span lang="pt-BR">Abrir a demo que fiz para a Dra. Naiara Andrade</span></span><span class="screen"><img class="roll" src="img/abertura/tela.webp" width="600" height="6300" fetchpriority="high" alt=""><img class="bar" src="img/abertura/topo.webp" width="600" height="155" alt=""></span></a>
+    <button class="hold" id="hold" type="button" hidden><span class="sr"></span></button>
+  </div>
+  <ul class="facts"><li><b>19</b> <span lang="en">demos</span><span lang="pt-BR">demos</span></li><li><b>2</b> <span lang="en">countries</span><span lang="pt-BR">países</span></li><li><b><span lang="en">US$&nbsp;0</span><span lang="pt-BR">R$&nbsp;0</span></b> <span lang="en">to see your demo</span><span lang="pt-BR">para ver a sua demo</span></li></ul>
+</section>
 <section class="work" id="work"><div class="wrap">
   <h2><span lang="en">Every business gets its own look</span><span lang="pt-BR">Cada negócio com a sua cara</span></h2>
   <p class="lead"><span lang="en">These 19 are demo proposals I made on my own initiative. They are not the official websites of these businesses. Tap any of them to try it.</span><span lang="pt-BR">Estas 19 são propostas de demonstração que fiz por conta própria. Não são os sites oficiais destes negócios. Toque em qualquer uma para testar.</span></p>
-  <div class="cases"><a class="case kellen" href="https://nyrecodex.github.io/kellen-lima-demo/" target="_blank" rel="noopener">
+  <div class="filter" id="filter" role="group" aria-label="Filter / Filtro" hidden><button type="button" data-filtro="all" aria-pressed="true"><span lang="en">All</span><span lang="pt-BR">Todos</span> <small>19</small></button><button type="button" data-filtro="beauty" aria-pressed="false"><span lang="en">Aesthetics</span><span lang="pt-BR">Estética</span> <small>9</small></button><button type="button" data-filtro="gym" aria-pressed="false"><span lang="en">Gyms</span><span lang="pt-BR">Academias</span> <small>9</small></button><button type="button" data-filtro="barber" aria-pressed="false"><span lang="en">Barbershop</span><span lang="pt-BR">Barbearia</span> <small>1</small></button></div>
+  <p class="sr" id="found" role="status"></p>
+  <div class="cases"><a class="case kellen" data-tipo="beauty" href="https://nyrecodex.github.io/kellen-lima-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/kellen/desk.webp" width="1200" height="750" loading="lazy" alt="Dra. Kellen Lima, computer"><img class="cell" src="img/kellen/cell.webp" width="390" height="844" loading="lazy" alt="Dra. Kellen Lima, phone"></div>
   <div class="say"><h3>Dra. Kellen Lima</h3><p class="place"><span lang="en">Facial aesthetics in Barueri, São Paulo</span><span lang="pt-BR">Harmonização facial em Barueri, São Paulo</span></p><p><span lang="en">Her line is “making faces glow for 6 years”. Drag the dimmer: the ring lamp lights up and the photo brightens with it.</span><span lang="pt-BR">A frase dela é “fazendo faces brilhar há 6 anos”. Arraste o regulador: a luminária acende e a foto clareia junto.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case harmonny" href="https://nyrecodex.github.io/harmonny-estetica-demo/" target="_blank" rel="noopener">
+</a><a class="case harmonny" data-tipo="beauty" href="https://nyrecodex.github.io/harmonny-estetica-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/harmonny/desk.webp" width="1200" height="750" loading="lazy" alt="Harmonny Estética Avançada, computer"><img class="cell" src="img/harmonny/cell.webp" width="390" height="844" loading="lazy" alt="Harmonny Estética Avançada, phone"></div>
   <div class="say"><h3>Harmonny Estética Avançada</h3><p class="place"><span lang="en">Facial and body aesthetics in Cotia, São Paulo</span><span lang="pt-BR">Harmonização facial e corporal em Cotia, São Paulo</span></p><p><span lang="en">Their line is “natural beauty with technique and precision”. Tap one side for the bare face, the other to see the proportion lines draw themselves.</span><span lang="pt-BR">A frase deles é “beleza natural com técnica e precisão”. Toque de um lado e veja o rosto limpo; do outro, as linhas de proporção se desenham.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case lorrayne" href="https://nyrecodex.github.io/lorrayne-delgado-demo/" target="_blank" rel="noopener">
+</a><a class="case lorrayne" data-tipo="beauty" href="https://nyrecodex.github.io/lorrayne-delgado-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/lorrayne/desk.webp" width="1200" height="750" loading="lazy" alt="Dra. Lorrayne Delgado, computer"><img class="cell" src="img/lorrayne/cell.webp" width="390" height="844" loading="lazy" alt="Dra. Lorrayne Delgado, phone"></div>
   <div class="say"><h3>Dra. Lorrayne Delgado</h3><p class="place"><span lang="en">Facial and body aesthetics in Barueri, São Paulo</span><span lang="pt-BR">Harmonização facial e corporal em Barueri, São Paulo</span></p><p><span lang="en">Her line is “beauty is in the details”, so the site hands you a magnifying lens. Pick eyes, lips or skin and it moves there.</span><span lang="pt-BR">A frase dela é “a beleza está nos detalhes”, então o site entrega uma lupa. Escolha olhar, lábios ou pele e ela vai até lá.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case daiana" href="https://nyrecodex.github.io/daiana-vieira-demo/" target="_blank" rel="noopener">
+</a><a class="case daiana" data-tipo="beauty" href="https://nyrecodex.github.io/daiana-vieira-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/daiana/desk.webp" width="1200" height="750" loading="lazy" alt="Estética Daiana Vieira, computer"><img class="cell" src="img/daiana/cell.webp" width="390" height="844" loading="lazy" alt="Estética Daiana Vieira, phone"></div>
   <div class="say"><h3>Estética Daiana Vieira</h3><p class="place"><span lang="en">Skin care and massage in Barueri, São Paulo</span><span lang="pt-BR">Limpeza de pele e massagem em Barueri, São Paulo</span></p><p><span lang="en">It opens with a question: what do you need today? The answer leads to the right treatment and a message ready to send.</span><span lang="pt-BR">Começa com uma pergunta: do que você precisa hoje? A resposta leva ao cuidado certo e a uma mensagem pronta para enviar.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case larissa" href="https://nyrecodex.github.io/larissa-queiroz-demo/" target="_blank" rel="noopener">
+</a><a class="case larissa" data-tipo="beauty" href="https://nyrecodex.github.io/larissa-queiroz-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/larissa/desk.webp" width="1200" height="750" loading="lazy" alt="Estética Larissa Queiroz, computer"><img class="cell" src="img/larissa/cell.webp" width="390" height="844" loading="lazy" alt="Estética Larissa Queiroz, phone"></div>
   <div class="say"><h3>Estética Larissa Queiroz</h3><p class="place"><span lang="en">Facial and body aesthetics in Barueri, São Paulo</span><span lang="pt-BR">Harmonização facial e corporal em Barueri, São Paulo</span></p><p><span lang="en">The face is the menu. Tap a point on it and see which treatment is done there.</span><span lang="pt-BR">O rosto é o menu. Toque em um ponto e veja qual procedimento é feito ali.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case bertossi" href="https://nyrecodex.github.io/bertossi-estetica-demo/" target="_blank" rel="noopener">
+</a><a class="case bertossi" data-tipo="beauty" href="https://nyrecodex.github.io/bertossi-estetica-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/bertossi/desk.webp" width="1200" height="750" loading="lazy" alt="Bertossi Estética, computer"><img class="cell" src="img/bertossi/cell.webp" width="390" height="844" loading="lazy" alt="Bertossi Estética, phone"></div>
   <div class="say"><h3>Bertossi Estética</h3><p class="place"><span lang="en">Aesthetics clinic in Alphaville, Barueri, São Paulo</span><span lang="pt-BR">Clínica de estética em Alphaville, Barueri, São Paulo</span></p><p><span lang="en">Tap a depth and see how far each treatment reaches into the skin. It explains the technology before anyone has to ask.</span><span lang="pt-BR">Toque em uma profundidade e veja até onde cada tratamento chega na pele. Explica a tecnologia antes de alguém perguntar.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case naiara" href="https://nyrecodex.github.io/naiara-andrade-demo/" target="_blank" rel="noopener">
+</a><a class="case naiara" data-tipo="beauty" href="https://nyrecodex.github.io/naiara-andrade-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/naiara/desk.webp" width="1200" height="750" loading="lazy" alt="Dra. Naiara Andrade, computer"><img class="cell" src="img/naiara/cell.webp" width="390" height="844" loading="lazy" alt="Dra. Naiara Andrade, phone"></div>
   <div class="say"><h3>Dra. Naiara Andrade</h3><p class="place"><span lang="en">Aesthetics clinic in Barueri, São Paulo</span><span lang="pt-BR">Clínica de estética em Barueri, São Paulo</span></p><p><span lang="en">Warm, pink and smiling, with one line lit up like a neon sign. Drag the line to compare before and after.</span><span lang="pt-BR">Alegre, rosa e sorridente, com uma frase acesa como letreiro de neon. Arraste a linha para comparar o antes e o depois.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case neiriane" href="https://nyrecodex.github.io/neiriane-mendes-demo/" target="_blank" rel="noopener">
+</a><a class="case neiriane" data-tipo="beauty" href="https://nyrecodex.github.io/neiriane-mendes-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/neiriane/desk.webp" width="1200" height="750" loading="lazy" alt="Dra. Neiriane Mendes, computer"><img class="cell" src="img/neiriane/cell.webp" width="390" height="844" loading="lazy" alt="Dra. Neiriane Mendes, phone"></div>
   <div class="say"><h3>Dra. Neiriane Mendes</h3><p class="place"><span lang="en">Facial aesthetics in São Paulo</span><span lang="pt-BR">Harmonização facial em São Paulo</span></p><p><span lang="en">Quiet and natural, in sand and gold. The monogram was redrawn from the gold sign in her own office.</span><span lang="pt-BR">Discreto e natural, em areia e dourado. O monograma foi redesenhado a partir do letreiro dourado do consultório dela.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case bravus" href="https://nyrecodex.github.io/bravus-fight-club-demo/" target="_blank" rel="noopener">
+</a><a class="case bravus" data-tipo="gym" href="https://nyrecodex.github.io/bravus-fight-club-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/bravus/desk.webp" width="1200" height="750" loading="lazy" alt="Bravus Fight Club, computer"><img class="cell" src="img/bravus/cell.webp" width="390" height="844" loading="lazy" alt="Bravus Fight Club, phone"></div>
   <div class="say"><h3>Bravus Fight Club</h3><p class="place"><span lang="en">Muay Thai gym in Barueri, São Paulo</span><span lang="pt-BR">Academia de Muay Thai em Barueri, São Paulo</span></p><p><span lang="en">The coach holds up the pad and it’s your turn. Visitors throw a punch first, then book a class.</span><span lang="pt-BR">O professor levanta a manopla e é a sua vez. O visitante dá um soco e depois marca a aula.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case vokta" href="https://vokta-barbearia-site.netlify.app/" target="_blank" rel="noopener">
+</a><a class="case vokta" data-tipo="barber" href="https://vokta-barbearia-site.netlify.app/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/vokta/desk.webp" width="1200" height="750" loading="lazy" alt="Barbearia Vokta, computer"><img class="cell" src="img/vokta/cell.webp" width="390" height="844" loading="lazy" alt="Barbearia Vokta, phone"></div>
   <div class="say"><h3>Barbearia Vokta</h3><p class="place"><span lang="en">Barbershop in Jandira, São Paulo</span><span lang="pt-BR">Barbearia em Jandira, São Paulo</span></p><p><span lang="en">It knows the opening hours, shows real prices and keeps booking one tap away.</span><span lang="pt-BR">Sabe o horário de funcionamento, mostra os preços reais e deixa o agendamento a um toque.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case vitalize" href="https://nyrecodex.github.io/vitalize-estetica-demo/" target="_blank" rel="noopener">
+</a><a class="case vitalize" data-tipo="beauty" href="https://nyrecodex.github.io/vitalize-estetica-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/vitalize/desk.webp" width="1200" height="750" loading="lazy" alt="Vitalize, computer"><img class="cell" src="img/vitalize/cell.webp" width="390" height="844" loading="lazy" alt="Vitalize, phone"></div>
   <div class="say"><h3>Vitalize</h3><p class="place"><span lang="en">Aesthetics clinic in Alphaville, São Paulo</span><span lang="pt-BR">Clínica de estética em Alphaville, São Paulo</span></p><p><span lang="en">Calm, light and careful with its words. It explains each treatment and leads to one thing: booking an assessment.</span><span lang="pt-BR">Calmo, claro e cuidadoso com as palavras. Explica cada tratamento e leva a uma coisa só: agendar a avaliação.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case showeather" href="https://nyrecodex.github.io/showeather-mma-demo/" target="_blank" rel="noopener">
+</a><a class="case showeather" data-tipo="gym" href="https://nyrecodex.github.io/showeather-mma-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/showeather/desk.webp" width="1200" height="750" loading="lazy" alt="Showeather MMA, computer"><img class="cell" src="img/showeather/cell.webp" width="390" height="844" loading="lazy" alt="Showeather MMA, phone"></div>
   <div class="say"><h3>Showeather MMA</h3><p class="place"><span lang="en">MMA gym in Pompano Beach, Florida</span><span lang="pt-BR">Academia de MMA em Pompano Beach, Flórida</span></p><p><span lang="en">The first class is free, so that comes first. Adults and parents each get their own button.</span><span lang="pt-BR">A primeira aula é grátis, então ela vem primeiro. Adultos e pais têm cada um o seu botão.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
-</a><a class="case one" href="https://nyrecodex.github.io/one-academy-jackson-demo/" target="_blank" rel="noopener">
+</a><a class="case one" data-tipo="gym" href="https://nyrecodex.github.io/one-academy-jackson-demo/" target="_blank" rel="noopener">
   <div class="pair"><img class="desk" src="img/one/desk.webp" width="1200" height="750" loading="lazy" alt="One Academy Jackson, computer"><img class="cell" src="img/one/cell.webp" width="390" height="844" loading="lazy" alt="One Academy Jackson, phone"></div>
   <div class="say"><h3>One Academy Jackson</h3><p class="place"><span lang="en">Martial arts academy in Jackson, Ohio</span><span lang="pt-BR">Academia de artes marciais em Jackson, Ohio</span></p><p><span lang="en">Beginners worry they’ll be the worst in the room. The site starts everyone on a white belt.</span><span lang="pt-BR">Quem começa tem medo de ser o pior da turma. No site, todo mundo começa na faixa branca.</span></p><b class="go"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></b></div>
 </a></div>
-  <h2 class="more"><span lang="en">More demos for US gyms</span><span lang="pt-BR">Mais demos para academias dos EUA</span></h2>
-  <div class="wall" tabindex="0" role="group" aria-label="Demos"><a href="https://nyrecodex.github.io/young-guardians-mma-demo/" target="_blank" rel="noopener"><img src="img/yg/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Young Guardians MMA</b><span><span lang="en">Lima, Ohio</span><span lang="pt-BR">Lima, Ohio</span></span></a><a href="https://nyrecodex.github.io/burgos-mma-demo/" target="_blank" rel="noopener"><img src="img/burgos/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Burgos Mixed Martial Arts</b><span><span lang="en">Bakersfield, California</span><span lang="pt-BR">Bakersfield, Califórnia</span></span></a><a href="https://nyrecodex.github.io/the-base-longview-demo/" target="_blank" rel="noopener"><img src="img/base/cell.webp" width="390" height="844" loading="lazy" alt=""><b>The Base Longview</b><span><span lang="en">Longview, Washington</span><span lang="pt-BR">Longview, Washington</span></span></a><a href="https://nyrecodex.github.io/impact-boxing-club-demo/" target="_blank" rel="noopener"><img src="img/impact/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Impact Boxing Club</b><span><span lang="en">Norwalk, Connecticut</span><span lang="pt-BR">Norwalk, Connecticut</span></span></a><a href="https://nyrecodex.github.io/kombat-bjj-demo/" target="_blank" rel="noopener"><img src="img/kombat/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Kombat Brazilian Jiu-Jitsu</b><span><span lang="en">Clark, New Jersey</span><span lang="pt-BR">Clark, Nova Jersey</span></span></a><a href="https://nyrecodex.github.io/3-kings-muaythai-demo/" target="_blank" rel="noopener"><img src="img/kings/cell.webp" width="390" height="844" loading="lazy" alt=""><b>3 Kings Muaythai</b><span><span lang="en">Fresno, California</span><span lang="pt-BR">Fresno, Califórnia</span></span></a></div>
+  <div id="more"><h2 class="more"><span lang="en">More demos for US gyms</span><span lang="pt-BR">Mais demos para academias dos EUA</span></h2>
+  <div class="wall" tabindex="0" role="group" aria-label="Demos"><a href="https://nyrecodex.github.io/young-guardians-mma-demo/" target="_blank" rel="noopener"><img src="img/yg/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Young Guardians MMA</b><span><span lang="en">Lima, Ohio</span><span lang="pt-BR">Lima, Ohio</span></span></a><a href="https://nyrecodex.github.io/burgos-mma-demo/" target="_blank" rel="noopener"><img src="img/burgos/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Burgos Mixed Martial Arts</b><span><span lang="en">Bakersfield, California</span><span lang="pt-BR">Bakersfield, Califórnia</span></span></a><a href="https://nyrecodex.github.io/the-base-longview-demo/" target="_blank" rel="noopener"><img src="img/base/cell.webp" width="390" height="844" loading="lazy" alt=""><b>The Base Longview</b><span><span lang="en">Longview, Washington</span><span lang="pt-BR">Longview, Washington</span></span></a><a href="https://nyrecodex.github.io/impact-boxing-club-demo/" target="_blank" rel="noopener"><img src="img/impact/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Impact Boxing Club</b><span><span lang="en">Norwalk, Connecticut</span><span lang="pt-BR">Norwalk, Connecticut</span></span></a><a href="https://nyrecodex.github.io/kombat-bjj-demo/" target="_blank" rel="noopener"><img src="img/kombat/cell.webp" width="390" height="844" loading="lazy" alt=""><b>Kombat Brazilian Jiu-Jitsu</b><span><span lang="en">Clark, New Jersey</span><span lang="pt-BR">Clark, Nova Jersey</span></span></a><a href="https://nyrecodex.github.io/3-kings-muaythai-demo/" target="_blank" rel="noopener"><img src="img/kings/cell.webp" width="390" height="844" loading="lazy" alt=""><b>3 Kings Muaythai</b><span><span lang="en">Fresno, California</span><span lang="pt-BR">Fresno, Califórnia</span></span></a></div></div>
 </div></section>
 <section class="play" id="play"><div class="wrap">
   <h2><span lang="en">Go on, touch something</span><span lang="pt-BR">Pode mexer</span></h2>
@@ -105,7 +104,7 @@
       <p class="amount"><span lang="en">US$&nbsp;497</span><span lang="pt-BR">R$&nbsp;697</span></p>
       <p class="what"><span lang="en">Complete website: half to start, half on delivery</span><span lang="pt-BR">Site completo: metade para começar, metade na entrega</span></p>
       <ul><li><span lang="en">Custom design, made for your business</span><span lang="pt-BR">Design personalizado, feito para o seu negócio</span></li><li><span lang="en">Up to five rounds of changes</span><span lang="pt-BR">Até cinco rodadas de ajustes</span></li><li><span lang="en">Live on your own domain, registered in your name</span><span lang="pt-BR">No ar no seu próprio domínio, registrado no seu nome</span></li><li><span lang="en">Contact button with the message already written</span><span lang="pt-BR">Botão de contato com a mensagem já escrita</span></li><li><span lang="en">Hours, prices and directions</span><span lang="pt-BR">Horários, preços e rota</span></li><li><span lang="en">Designed for phones first</span><span lang="pt-BR">Pensado primeiro para o celular</span></li></ul>
-      <p class="pay"><span lang="en">One-time price. You only pay after you’ve seen the demo and want to go ahead. Card or Wise. Domain and hosting are paid separately, in your name.</span><span lang="pt-BR">Preço único. Você só paga depois de ver a demo e querer seguir. Cartão ou Wise. Domínio e hospedagem são pagos à parte, no seu nome.</span></p>
+      <p class="pay"><span lang="en">One-time price. You only pay after you’ve seen the demo and want to go ahead. Card or Wise. Domain and hosting are paid separately, in your name.</span><span lang="pt-BR">Preço único. Você só paga depois de ver a demo e querer seguir. Pix ou cartão. Domínio e hospedagem são pagos à parte, no seu nome.</span></p>
     </div>
   </div>
   <h3 class="after"><span lang="en">Once it’s live, only if you want</span><span lang="pt-BR">Depois que estiver no ar, só se você quiser</span></h3>
@@ -133,8 +132,8 @@
   </div>
 </div></section>
 <section class="about" id="about"><div class="wrap">
-  <!-- FOTO DO NYCOLAS: salve como foto.jpg na pasta portfolio/fonte e clique em PUBLICAR.bat. Ela entra aqui sozinha. -->
-  <div class="face"><span class="foil" aria-hidden="true">N</span></div>
+  <!-- FOTO DO NYCOLAS: salve como foto.jpg na pasta portfolio/fonte e clique duas vezes em portfolio/PUBLICAR.bat. Ela entra aqui sozinha, no lugar do N. -->
+  <div class="face"><span class="foil" aria-hidden="true">N</span><p><span lang="en">My photo goes here soon</span><span lang="pt-BR">Minha foto entra aqui em breve</span></p></div>
   <div>
     <h2><span lang="en">Hi, I’m Nycolas</span><span lang="pt-BR">Oi, eu sou o Nycolas</span></h2>
     <p><span lang="en">I’m from Brazil, and NYRE CODEX is my studio. I make websites for local businesses in the US and Brazil.</span><span lang="pt-BR">Sou do Brasil, e a NYRE CODEX é o meu estúdio. Faço sites para negócios locais no Brasil e nos Estados Unidos.</span></p>
@@ -145,10 +144,20 @@
   <h2><span lang="en">Questions people ask</span><span lang="pt-BR">Dúvidas comuns</span></h2>
   <div><details open><summary><span lang="en">Do I need to have photos and text?</span><span lang="pt-BR">Preciso ter fotos e textos?</span></summary><p><span lang="en">No. I write the text and build the demo with what’s already public. For the final site, photos from your phone are fine.</span><span lang="pt-BR">Não. Eu escrevo os textos e faço a demo com o que já é público. Para o site final, fotos do seu celular servem.</span></p></details><details><summary><span lang="en">What if I already have a website?</span><span lang="pt-BR">E se eu já tenho site?</span></summary><p><span lang="en">I can still make you a demo. Put the two side by side on your phone and keep the one you like better.</span><span lang="pt-BR">Posso fazer uma demo do mesmo jeito. Compare os dois no celular e fique com o que você preferir.</span></p></details><details><summary><span lang="en">Can I cancel the monthly plan?</span><span lang="pt-BR">Posso cancelar a manutenção?</span></summary><p><span lang="en">Yes, any month. The site is yours: the domain and hosting stay in your name, and I’ll send you the files.</span><span lang="pt-BR">Pode, em qualquer mês. O site é seu: o domínio e a hospedagem continuam no seu nome, e eu envio os arquivos.</span></p></details><details><summary><span lang="en">Do you work with my kind of business?</span><span lang="pt-BR">Você atende o meu ramo?</span></summary><p><span lang="en">Yes, if you’re a local business. My demos so far are gyms, a barbershop and aesthetics clinics, but the same idea works for a restaurant, a salon or a repair shop.</span><span lang="pt-BR">Sim, se você tem um negócio local. Minhas demos até agora são de academias, de uma barbearia e de clínicas de estética, mas a mesma ideia serve para restaurante, salão ou oficina.</span></p></details><details><summary><span lang="en">How long does it take?</span><span lang="pt-BR">Quanto tempo leva?</span></summary><p><span lang="en">The demo takes a few days. The final site depends on how soon you send your photos, prices and hours, and we agree on a date before you pay anything.</span><span lang="pt-BR">A demo leva poucos dias. O site final depende de quando você manda fotos, preços e horários, e a gente combina a data antes de você pagar qualquer coisa.</span></p></details></div>
 </div></section>
+<section class="sign-up"><div class="wrap">
+  <h2><span lang="en">See your name on the window</span><span lang="pt-BR">Veja o seu nome na vitrine</span></h2>
+  <div class="glass" id="glass"><p id="gilt" aria-live="off"></p></div>
+  <form id="try">
+    <label for="biz"><span lang="en">Type your business name and put it on the window.</span><span lang="pt-BR">Digite o nome do seu negócio e coloque na vitrine.</span></label>
+    <div><input id="biz" name="biz" maxlength="30" autocomplete="organization" required><button class="btn" type="submit"><span lang="en">Get my free demo</span><span lang="pt-BR">Quero minha demo grátis</span></button></div>
+    <p><span lang="en">I design websites for local businesses. The demo is free, and you only pay if you want to keep it.</span><span lang="pt-BR">Eu crio sites para negócios locais. A demo é grátis, e você só paga se quiser ficar com ela.</span></p>
+  </form>
+</div></section>
 <section class="end" id="contact"><div class="wrap">
   <div>
     <h2><span lang="en">Let’s put your name up</span><span lang="pt-BR">Vamos colocar o seu nome</span></h2>
     <p class="lead"><span lang="en">Send me your business name. I’ll get started on your free demo.</span><span lang="pt-BR">Me mande o nome do seu negócio e eu começo a sua demo grátis.</span></p>
+    <div id="direct"></div>
     <div id="links"></div>
   </div>
   <form id="form">
@@ -164,7 +173,7 @@
 </main>
 <footer><div class="wrap"><p class="me">NYRE CODEX</p><p><span lang="en">Websites in English and Portuguese, made in Brazil.</span><span lang="pt-BR">Sites em português e inglês, feitos no Brasil.</span></p><p id="foot"></p></div></footer>
 <div id="float" hidden></div>
-<script src="config.js?v=101e4218"></script>
-<script src="site.js?v=b34b497d"></script>
+<script src="config.js?v=fc031e5d"></script>
+<script src="site.js?v=b6b24908"></script>
 </body>
 </html>

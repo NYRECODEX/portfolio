@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var HOME = new URL(".", document.currentScript.src).href; /* the portfolio folder, from / and from /pt/ */
   var root = document.documentElement, C = window.CONTACT || {};
   var $ = function (s) { return document.querySelector(s); };
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -29,12 +30,14 @@
     $("#biz").addEventListener("input", paint);
   }
   if (C.instagram) {
-    add("#links", "btn main", DM, ASK, ["Message @" + C.instagram + " on Instagram", "Direct para @" + C.instagram + " no Instagram"]);
+    add("#direct", "", "https://www.instagram.com/" + C.instagram + "/", ["@" + C.instagram, "@" + C.instagram], ["Instagram", "Instagram"]);
+    add("#links", "btn main", DM, ASK, ["Message me on Instagram", "Me chame no Direct do Instagram"]);
     add("#foot", "", "https://www.instagram.com/" + C.instagram + "/", ["@" + C.instagram, "@" + C.instagram]);
     add("#float", "btn", DM, ASK, ["on Instagram", "pelo Instagram"]);
   }
   if (C.email) {
-    add("#links", "btn", ask, ["Send an email", "Mandar um e-mail"], [C.email, C.email]);
+    add("#direct", "", ask, [C.email, C.email], ["Email", "E-mail"]);
+    add("#links", "btn", ask, ["Send an email", "Mandar um e-mail"]);
     add("#foot", "", ask, [C.email, C.email]);
     add("#float", "btn alt", ask, ["Email", "E-mail"]);
   }
@@ -42,16 +45,16 @@
     return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(t("Hi! I saw your portfolio and I'd like a website for my business.", "Oi! Vi seu portfólio e quero um site para o meu negócio."));
   }, ["WhatsApp", "WhatsApp"]);
 
-  /* Floating buttons: hidden while the first form or the contact section is on screen */
+  /* Floating buttons: hidden while the first button, the name form or the contact section is on screen */
   (function () {
-    var bar = $("#float"), seen = [true, false];
+    var bar = $("#float"), seen = [true, false, false];
     if (!bar.children.length || !("IntersectionObserver" in window)) return;
     bar.hidden = false;
-    [$("#try"), $("#contact")].forEach(function (el, i) {
+    [$("#go"), $("#contact"), $("#try")].forEach(function (el, i) {
       new IntersectionObserver(function (e) {
         var x = e[e.length - 1];
         seen[i] = x.isIntersecting || (i === 1 && x.boundingClientRect.top < 0);
-        bar.classList.toggle("on", !seen[0] && !seen[1]);
+        bar.classList.toggle("on", !seen[0] && !seen[1] && !seen[2]);
       }).observe(el);
     });
   })();
@@ -86,6 +89,17 @@
           .then(function () { b.disabled = false; });
       }
     });
+  })();
+
+  /* Opening: the page inside the phone scrolls by itself (CSS). It can be paused, and rests while off screen */
+  (function () {
+    var phone = $("#phone"), hold = $("#hold"), off = false, away = false;
+    if (calm.matches) return;
+    hold.hidden = false;
+    function paint() { phone.classList.toggle("still", off || away); hold.classList.toggle("off", off); hold.firstChild.textContent = off ? t("Play the scrolling", "Continuar a rolagem") : t("Pause the scrolling", "Pausar a rolagem"); }
+    hold.addEventListener("click", function () { off = !off; paint(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { away = !e[e.length - 1].isIntersecting; paint(); }).observe(phone);
+    sayers.push(paint);
   })();
 
   /* The window sign: whatever you type is lettered in gold leaf, sized to fit the glass */
@@ -141,7 +155,7 @@
     var cache = {};
     function load() {
       moves.join().replace(/!/g, "").split(",").forEach(function (f) {
-        if (!cache[f]) { cache[f] = new Image(); cache[f].src = "img/bravus/g" + f + ".webp"; }
+        if (!cache[f]) { cache[f] = new Image(); cache[f].src = HOME + "img/bravus/g" + f + ".webp"; }
       });
     }
     if ("IntersectionObserver" in window) {
@@ -154,7 +168,7 @@
       var seq = moves[turn++ % 2], i = 0;
       (function step() {
         var f = seq[i], boom = f.slice(-1) === "!";
-        img.src = "img/bravus/g" + f.replace("!", "") + ".webp";
+        img.src = HOME + "img/bravus/g" + f.replace("!", "") + ".webp";
         if (boom) {
           punch.classList.remove("boom"); void punch.offsetWidth; punch.classList.add("boom");
           hint("bravus", hits === 1 ? "Good one. Again!" : hits + " punches.", hits === 1 ? "Boa! De novo!" : hits + " golpes.");
@@ -214,7 +228,31 @@
     });
   })();
 
-  /* Language: English unless the link says ?lang=pt. The address follows the switch, so a shared link opens in the same language */
+  /* Filter: shows one kind of demo at a time, without reloading */
+  (function () {
+    var bar = $("#filter"), found = $("#found"), cases = all(".case"), buttons = all("[data-filtro]"), more = $("#more"), now = null;
+    bar.hidden = false;
+    function tell() {
+      if (now === null) return;
+      found.textContent = t(now === 1 ? "1 demo shown" : now + " demos shown", now === 1 ? "1 demo na tela" : now + " demos na tela");
+    }
+    function show(k) {
+      var on = cases.filter(function (c) { c.hidden = k !== "all" && c.dataset.tipo !== k; c.classList.remove("wide"); return !c.hidden; });
+      /* the first one takes the whole row, and so does the last when it would be left alone */
+      on[0].classList.add("wide");
+      if (on.length % 2 === 0) on[on.length - 1].classList.add("wide");
+      more.hidden = k !== "all" && k !== "gym";
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filtro === k)); });
+      return on.length + (more.hidden ? 0 : more.querySelectorAll(".wall a").length);
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { now = show(b.dataset.filtro); tell(); }); });
+    show("all");
+    sayers.push(tell);
+  })();
+
+  /* Language: the page at / is English and the one at /pt/ is Portuguese (each has its own link preview).
+     ?lang=pt and ?lang=en still work. The address follows the switch, so a shared link opens in the same language */
+  all("img").forEach(function (i) { i.src = i.src; }); /* full addresses, so images still load after the address changes */
   function setLang(l) {
     root.lang = l;
     document.title = t("NYRE CODEX: websites for local businesses", "NYRE CODEX: sites para negócios locais");
@@ -223,10 +261,11 @@
     sayers.forEach(function (f) { f(); });
     $('meta[name="description"]').content = t("Custom websites for local businesses. See a free demo of yours before you pay.", "Sites personalizados para negócios locais. Veja uma demo grátis do seu antes de pagar.");
     var u = new URL(location.href);
-    u.searchParams.set("lang", l === "en" ? "en" : "pt");
+    u.pathname = new URL(l === "en" ? HOME : HOME + "pt/").pathname;
+    u.searchParams.delete("lang");
     try { history.replaceState(null, "", u); } catch (e) {}
   }
   all("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
-  var asked = new URLSearchParams(location.search).get("lang") || "en";
+  var asked = new URLSearchParams(location.search).get("lang") || root.lang;
   setLang(asked.toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en");
 })();
