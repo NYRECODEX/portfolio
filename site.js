@@ -62,16 +62,50 @@
     });
   })();
 
-  /* Project names fill the width, like a shop sign */
-  function fit() {
-    all(".fit").forEach(function (h) {
-      h.style.fontSize = "100px";
-      h.style.fontSize = Math.min(100 * h.clientWidth / h.firstElementChild.offsetWidth, 430) + "px";
+  /* The window sign: whatever you type is lettered in gold leaf, sized to fit the glass */
+  (function () {
+    var glass = $("#glass"), gilt = $("#gilt"), biz = $("#biz");
+    function split(s) {
+      var w = s.split(" "), best = [s], gap = 1e9;
+      if (s.length < 10) return best;
+      for (var i = 1; i < w.length; i++) {
+        var a = w.slice(0, i).join(" "), b = w.slice(i).join(" "), d = Math.abs(a.length - b.length);
+        if (d < gap) { gap = d; best = [a, b]; }
+      }
+      return best;
+    }
+    function draw() {
+      var s = biz.value.trim().replace(/\s+/g, " ") || t("Your name here", "Seu nome aqui");
+      gilt.replaceChildren.apply(gilt, split(s.toLocaleUpperCase()).map(function (l) {
+        var e = document.createElement("span"); e.className = "foil"; e.textContent = l; e.dataset.t = l; return e;
+      }));
+      gilt.classList.toggle("marks", /Q/i.test(s) || s.normalize("NFD") !== s);
+      fit();
+    }
+    function fit() {
+      gilt.style.fontSize = "100px";
+      var lines = [].slice.call(gilt.children), wide = Math.max.apply(null, lines.map(function (e) { return e.offsetWidth; }));
+      var box = getComputedStyle(glass), room = glass.clientWidth - parseFloat(box.paddingLeft) * 2, tall = glass.clientHeight - parseFloat(box.paddingTop) * 2;
+      gilt.style.fontSize = Math.floor(Math.min(100 * room / wide, tall / lines.length / (gilt.classList.contains("marks") ? 1.2 : 0.92))) + "px";
+      wide = Math.max.apply(null, lines.map(function (e) { return e.offsetWidth; })); /* small letters are cut wider: measure again */
+      if (wide > room) gilt.style.fontSize = Math.floor(parseFloat(gilt.style.fontSize) * room / wide) + "px";
+    }
+    biz.addEventListener("input", function () { draw(); glass.style.setProperty("--shine", (biz.value.length * 17 % 100) + "%"); });
+    glass.addEventListener("pointermove", function (e) {
+      var r = glass.getBoundingClientRect();
+      glass.style.setProperty("--shine", (100 * (e.clientX - r.left) / r.width).toFixed(1) + "%");
     });
-  }
-  fit();
-  if (document.fonts) document.fonts.ready.then(fit);
-  window.addEventListener("resize", fit);
+    $("#try").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = $("#form").elements;
+      f.business.value = biz.value.trim();
+      $("#contact").scrollIntoView();
+      f.name.focus({ preventScroll: true });
+    });
+    sayers.push(draw);
+    if (document.fonts) document.fonts.ready.then(fit);
+    window.addEventListener("resize", fit);
+  })();
 
   /* Bravus: each tap plays one punch, frame by frame */
   var punch = $("#punch");
