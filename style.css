@@ -175,9 +175,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
 @media(min-width:700px){
   .facts ul{grid-template-columns:repeat(3,auto);justify-content:space-between}.facts li{grid-template-columns:auto 1fr}
   .cases{grid-template-columns:1fr 1fr}
-  .case:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
-  .case:first-child .say{margin:0}
-  .case:first-child .cell{width:20%}
+  .case:first-child,.case:nth-child(even):last-child{grid-column:1/-1;display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+  .case:first-child .say,.case:nth-child(even):last-child .say{margin:0}
+  .case:first-child .cell,.case:nth-child(even):last-child .cell{width:20%}
   .toys{grid-template-columns:1fr 1fr}
 }
 @media(min-width:900px){
